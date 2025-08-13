@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Website</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+</head>
+<body>
+
+<!-- Header -->
+<section class="sub-header">
+  <nav>
+    <a href="index.html" class="logo">
+      <img src="images/ALC-removebg-preview.png" alt="School Logo">
+    </a>
+    <div class="nav-links">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <h1 style="color: aliceblue;">Our Certificates & Online Programs for 2025</h1>
+</section>
+
+<!-- Blog -->
+<section class="blog-content">
+  <div class="row">
+    <div class="blog-left">
+      <img src="images/certificate.jpg">
+      <h2>Our Certificates</h2>
+      <p>
+        At ALC, our certificate and online programs are designed to meet the demands of today’s global learners...
+      </p>
+
+      <!-- Comment Box -->
+      <div class="comment-box">
+        <h3>Leave a comment</h3>
+        <form id="commentForm" class="comment-form">
+          <input type="text" id="name" placeholder="Enter Name">
+          <input type="email" id="email" placeholder="Enter Email">
+          <textarea id="comment" rows="5" placeholder="Your comment"></textarea>
+          <button type="submit" class="hero-btn red-btn">Post Comment</button>
+        </form>
+        <!-- Comments will appear here -->
+        <div id="comments-section"></div>
+      </div>
+    </div>
+
+    <!-- Blog Right / Categories -->
+    <div class="blog-right">
+      <h3>Post Categories</h3>
+      <div><span>Business Analytics</span> <span>21</span></div>
+      <div><span>Cyber Security</span> <span>20</span></div>
+      <div><span>Mathematics</span> <span>12</span></div>
+      <div><span>Biology</span> <span>21</span></div>
+      <div><span>NanoTechnology</span> <span>21</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<section class="footer">
+  <h4>About Us</h4>
+  <p>
+    Our mission is to empower students with knowledge, critical thinking...
+  </p>
+  <div class="icons">
+    <i class="fa fa-facebook"></i>
+    <i class="fa fa-instagram"></i>
+    <i class="fa fa-twitter"></i>
+    <i class="fa fa-linkedin"></i>
+    <i class="fa fa-email"></i>
+  </div>
+  <p>Made by BinoTech All Rights Reserved</p>
+</section>
+
+<!-- Script -->
+<script>
+  document.getElementById('commentForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const commentText = document.getElementById('comment').value.trim();
+
+    if (!name || !email || !commentText) {
+      alert("Please fill out all fields.");
+      return;
+    }
+
+    const commentBox = document.createElement('div');
+    commentBox.className = 'single-comment';
+
+    commentBox.innerHTML = `
+      <h4>${name}</h4>
+      <small>${email}</small>
+      <p>${commentText}</p>
+      <button class="delete-btn">Delete</button>
+    `;
+
+    // Append to the correct section
+    document.getElementById('comments-section').appendChild(commentBox);
+
+    // Clear form
+    this.reset();
+
+    // Add delete functionality
+    commentBox.querySelector('.delete-btn').addEventListener('click', function () {
+      if (confirm("Delete this comment?")) {
+        commentBox.remove();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
